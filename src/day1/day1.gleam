@@ -15,6 +15,7 @@ pub fn run(ids: List(Int)) -> Int {
   |> dict.fold([], fn(acc, id, freq) {
     acc
     |> list.prepend(#(id, freq))
+    // Part 2: reverse input to compare
     |> list.sort(fn(a, b) { int.compare(b.1, a.1) })
     |> list.take(3)
   })

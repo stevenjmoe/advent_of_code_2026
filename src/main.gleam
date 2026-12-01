@@ -6,7 +6,7 @@ import gleam/string
 import simplifile
 
 pub fn main() -> Nil {
-  let assert Ok(day1_input) = simplifile.read("./input/day1_part1.txt")
+  let assert Ok(day1_input) = simplifile.read("./input/day1.txt")
 
   let day1_input =
     day1_input
