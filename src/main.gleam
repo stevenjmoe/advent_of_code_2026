@@ -1,4 +1,5 @@
-import day1/day1
+import day1
+import day2
 import gleam/int
 import gleam/io
 import gleam/list
@@ -20,5 +21,9 @@ pub fn main() -> Nil {
   io.print("Day 1, Part 1: ")
   io.println(int.to_string(day1.run(day1_input)))
 
+  let assert Ok(day2_input) = simplifile.read("./input/day2.txt")
+
+  io.print("Day2, Part 1: ")
+  io.println(int.to_string(day2.run(day2_input)))
   Nil
 }
