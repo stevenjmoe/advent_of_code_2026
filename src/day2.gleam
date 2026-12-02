@@ -1,5 +1,7 @@
 import gleam/dict
+import gleam/int
 import gleam/list
+import gleam/order
 import gleam/string
 
 const pattern = [
@@ -11,7 +13,7 @@ const pattern = [
   #("v", 5),
 ]
 
-pub fn run(instructions: String) -> Int {
+pub fn part1(instructions: String) -> Int {
   let lookup = dict.from_list(pattern)
   let chars = string.split(string.trim(instructions), "")
   let length = list.length(pattern)
@@ -26,4 +28,25 @@ pub fn run(instructions: String) -> Int {
 
     #(current_index, total_distance)
   }).1
+}
+
+pub fn part2(instructions: String) -> Int {
+  let lookup = dict.from_list(pattern)
+  let chars = string.split(string.trim(instructions), "")
+  let length = list.length(pattern)
+
+  let #(instruction_count, max_deficit) =
+    list.fold(chars, #(0, 0), fn(acc, char) {
+      let #(count, max_deficit) = acc
+      let assert Ok(index) = dict.get(lookup, char)
+
+      let deficit = case index {
+        0 -> 0
+        _ -> length - index
+      }
+
+      #(count + 1, int.max(max_deficit, deficit))
+    })
+
+  instruction_count * length - max_deficit
 }
